@@ -2,7 +2,7 @@
 
 ## Rules for the AI agent
 
-From section 13 of the archViz Project Spec (`archViz Project Spec.pdf`), which is "this spec" below.
+From section 13 of the archViz Project Spec (`archViz_project_spec.pdf`), which is "this spec" below.
 
 1. Read this spec and `DECISIONS.md` before each task. If the spec is ambiguous or a decision is open, stop and ask instead of inventing an answer.
 2. Work in small vertical slices. Each slice is code, tests, and one commit, and all tests pass before the next slice starts.

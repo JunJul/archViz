@@ -1,0 +1,535 @@
+{
+  "$defs": {
+    "Call": {
+      "properties": {
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/CallInput"
+          },
+          "type": "array"
+        },
+        "outputs": {
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "array"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "inputs",
+        "outputs"
+      ],
+      "type": "object"
+    },
+    "CallInput": {
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shape": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "shape",
+        "name"
+      ],
+      "type": "object"
+    },
+    "Edge": {
+      "properties": {
+        "dst": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "data",
+            "residual"
+          ],
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "traced",
+            "ast"
+          ],
+          "type": "string"
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "src": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "src",
+        "dst",
+        "kind",
+        "shape",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "InputSpec": {
+      "properties": {
+        "dtype": {
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shape": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "shape",
+        "dtype",
+        "name"
+      ],
+      "type": "object"
+    },
+    "Meta": {
+      "properties": {
+        "example_input": {
+          "items": {
+            "$ref": "#/$defs/InputSpec"
+          },
+          "type": "array"
+        },
+        "notes_orphans": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tiers": {
+          "$ref": "#/$defs/Tiers"
+        },
+        "unresolved": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "versions",
+        "example_input",
+        "tiers",
+        "unresolved",
+        "notes_orphans"
+      ],
+      "type": "object"
+    },
+    "ModelGraph": {
+      "properties": {
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/Edge"
+          },
+          "type": "array"
+        },
+        "meta": {
+          "$ref": "#/$defs/Meta"
+        },
+        "nodes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Node"
+          },
+          "type": "object"
+        },
+        "notes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Note"
+          },
+          "type": "object"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "stacks": {
+          "items": {
+            "$ref": "#/$defs/StackGroup"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "nodes",
+        "edges",
+        "stacks",
+        "notes",
+        "meta"
+      ],
+      "type": "object"
+    },
+    "Node": {
+      "properties": {
+        "calls": {
+          "items": {
+            "$ref": "#/$defs/Call"
+          },
+          "type": "array"
+        },
+        "children": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "class_name": {
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "recognized",
+            "inferred",
+            "unlabeled"
+          ],
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label_source": {
+          "enum": [
+            "inferred",
+            "hint",
+            "none"
+          ],
+          "type": "string"
+        },
+        "own_params": {
+          "type": "integer"
+        },
+        "params": {
+          "type": "integer"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SourceRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tied_with": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "class_name",
+        "params",
+        "own_params",
+        "children",
+        "label",
+        "confidence",
+        "label_source",
+        "evidence",
+        "source",
+        "calls",
+        "tied_with"
+      ],
+      "type": "object"
+    },
+    "Note": {
+      "properties": {
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "refs": {
+          "items": {
+            "$ref": "#/$defs/Ref"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "note",
+        "refs",
+        "group"
+      ],
+      "type": "object"
+    },
+    "Range": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "start": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "count"
+      ],
+      "type": "object"
+    },
+    "Ref": {
+      "properties": {
+        "arxiv": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "eq": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "paper",
+            "blog"
+          ],
+          "type": "string"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "arxiv",
+        "url",
+        "title",
+        "section",
+        "eq"
+      ],
+      "type": "object"
+    },
+    "SourceRef": {
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "file",
+        "line"
+      ],
+      "type": "object"
+    },
+    "StackGroup": {
+      "properties": {
+        "parent": {
+          "type": "string"
+        },
+        "ranges": {
+          "items": {
+            "$ref": "#/$defs/Range"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "parent",
+        "ranges"
+      ],
+      "type": "object"
+    },
+    "TierStatus": {
+      "properties": {
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "traced",
+            "ast",
+            "unavailable"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "detail"
+      ],
+      "type": "object"
+    },
+    "Tiers": {
+      "properties": {
+        "dataflow": {
+          "$ref": "#/$defs/TierStatus"
+        },
+        "shapes": {
+          "$ref": "#/$defs/TierStatus"
+        },
+        "structure": {
+          "$ref": "#/$defs/TierStatus"
+        }
+      },
+      "required": [
+        "structure",
+        "shapes",
+        "dataflow"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/ModelGraph",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Schema version 0.1.0",
+  "title": "ModelGraph"
+}

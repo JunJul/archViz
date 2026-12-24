@@ -1,0 +1,22 @@
+name: False alarm or missed fault
+description: archviz.watch flagged a healthy run, or missed or misplaced a real fault.
+labels: ["needs-triage"]
+body:
+  - type: textarea
+    id: run-settings
+    attributes:
+      label: Run settings
+      description: Your `watch(...)` call, plus the optimizer, learning rate, precision and batch size.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        **Review the post-mortem file before you share it.** It contains your model's module names and shapes, and statistics from the run. Issues here are public.
+  - type: textarea
+    id: post-mortem
+    attributes:
+      label: Post-mortem file
+      description: Drag the HTML file here. If GitHub rejects it, zip it first. If no file was written, say so.
+    validations:
+      required: true

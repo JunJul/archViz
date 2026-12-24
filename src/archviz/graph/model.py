@@ -20,10 +20,18 @@ class SourceRef:
 
 
 @dataclass
+class CallInput:
+    """One input tensor of a call."""
+
+    shape: Shape
+    name: str | None = None  # keyword name; None for positional inputs
+
+
+@dataclass
 class Call:
     """Tensor shapes for one call of a module, flattened in argument order."""
 
-    inputs: list[Shape]
+    inputs: list[CallInput]
     outputs: list[Shape]
 
 

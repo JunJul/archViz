@@ -7,6 +7,7 @@ import pytest
 from archviz.graph.model import (
     MODEL_GRAPH_SCHEMA_VERSION,
     Call,
+    CallInput,
     Edge,
     InputSpec,
     Meta,
@@ -35,7 +36,16 @@ def _node(id: str, children: list[str]) -> Node:
         label_source="none",
         evidence=[],
         source=SourceRef(file="model.py", line=3),
-        calls=[Call(inputs=[["B", 4]], outputs=[["B", 4]])],
+        calls=[
+            Call(
+                inputs=[
+                    CallInput(["B", 4]),
+                    CallInput(["B", "T"], name="attention_mask"),
+                    CallInput(["B", "T"], name="token_type_ids"),
+                ],
+                outputs=[["B", 4]],
+            )
+        ],
         tied_with=[],
     )
 
@@ -78,6 +88,15 @@ def test_keys_are_sorted_and_lists_keep_their_order() -> None:
     assert list(data) == sorted(data)
     assert list(data["nodes"]) == sorted(data["nodes"])
     assert data["nodes"]["layers"]["children"] == ["layers.2", "layers.10"]
+
+
+def test_call_inputs_keep_their_names() -> None:
+    data = json.loads(to_json(_graph()))
+    assert data["nodes"][""]["calls"][0]["inputs"] == [
+        {"name": None, "shape": ["B", 4]},
+        {"name": "attention_mask", "shape": ["B", "T"]},
+        {"name": "token_type_ids", "shape": ["B", "T"]},
+    ]
 
 
 def test_output_is_ascii_and_round_trips_text() -> None:

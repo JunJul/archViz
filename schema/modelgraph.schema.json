@@ -4,17 +4,7 @@
       "properties": {
         "inputs": {
           "items": {
-            "items": {
-              "anyOf": [
-                {
-                  "type": "integer"
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "type": "array"
+            "$ref": "#/$defs/CallInput"
           },
           "type": "array"
         },
@@ -38,6 +28,38 @@
       "required": [
         "inputs",
         "outputs"
+      ],
+      "type": "object"
+    },
+    "CallInput": {
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shape": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "shape",
+        "name"
       ],
       "type": "object"
     },

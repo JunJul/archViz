@@ -1,1 +1,10 @@
 archViz_project_spec.pdf
+
+__pycache__/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/

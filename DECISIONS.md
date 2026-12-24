@@ -10,3 +10,4 @@ One dated line per settled decision, in the form `YYYY-MM-DD: <spec ID, if any> 
 - 2026-12-23: D17 The package is named `archviz` on PyPI if the name is free.
 - 2026-12-23: D22 v1 has no telemetry.
 - 2026-12-23: D24 One agent session per slice, and the owner reviews core modules.
+- 2026-12-23: D1 (revised) CI covers Python 3.11 and 3.12, and 3.11 is the floor, because PyTorch 2.15 and 2.16 have no Python 3.10 builds.

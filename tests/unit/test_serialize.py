@@ -67,7 +67,10 @@ def _graph(*, reverse: bool = False) -> ModelGraph:
         notes={"layers.2": Note(note="caf\u00e9", refs=[ref], group=None)},
         meta=Meta(
             versions=dict(versions),
-            example_input=[InputSpec("0", [2, 4], "torch.float32")],
+            example_input=[
+                InputSpec([2, 4], "torch.float32"),
+                InputSpec([2, 3], "torch.int64", name="attention_mask"),
+            ],
             tiers=Tiers(
                 structure=TierStatus("traced", None),
                 shapes=TierStatus("traced", None),
@@ -96,6 +99,14 @@ def test_call_inputs_keep_their_names() -> None:
         {"name": None, "shape": ["B", 4]},
         {"name": "attention_mask", "shape": ["B", "T"]},
         {"name": "token_type_ids", "shape": ["B", "T"]},
+    ]
+
+
+def test_example_inputs_keep_their_names() -> None:
+    data = json.loads(to_json(_graph()))
+    assert data["meta"]["example_input"] == [
+        {"name": None, "shape": [2, 4], "dtype": "torch.float32"},
+        {"name": "attention_mask", "shape": [2, 3], "dtype": "torch.int64"},
     ]
 
 

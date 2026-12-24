@@ -99,9 +99,9 @@ class Note:
 class InputSpec:
     """One tensor of the example input."""
 
-    name: str  # keyword name, or the position for positional inputs
     shape: Shape
     dtype: str  # e.g. 'torch.int64'
+    name: str | None = None  # keyword name; None for positional inputs
 
 
 @dataclass

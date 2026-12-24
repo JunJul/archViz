@@ -121,7 +121,14 @@
           "type": "string"
         },
         "name": {
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "shape": {
           "items": {
@@ -138,9 +145,9 @@
         }
       },
       "required": [
-        "name",
         "shape",
-        "dtype"
+        "dtype",
+        "name"
       ],
       "type": "object"
     },

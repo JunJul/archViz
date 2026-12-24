@@ -11,6 +11,6 @@ One dated line per settled decision, in the form `YYYY-MM-DD: <spec ID, if any> 
 - 2026-12-23: D22 v1 has no telemetry.
 - 2026-12-23: D24 One agent session per slice, and the owner reviews core modules.
 - 2026-12-23: D1 (revised) CI covers Python 3.11 and 3.12, and 3.11 is the floor, because PyTorch 2.15 and 2.16 have no Python 3.10 builds.
-- 2026-12-23: `Call` inputs carry an optional argument name, which is null for positional inputs.
+- 2026-12-23: `Call` inputs and `InputSpec` carry an optional argument name, which is null for positional inputs.
 - 2026-12-23: `Note` has one text field, `note`, and no separate comment field.
 - 2026-12-23: `ModelGraph` JSON has no timestamps, so it is byte-for-byte reproducible.
